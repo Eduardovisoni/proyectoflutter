@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "710117479109",
+    "project_id": "scstock-c1a1e",
+    "storage_bucket": "scstock-c1a1e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:710117479109:android:52574b52d3c3f45c0816ac",
+        "android_client_info": {
+          "package_name": "com.example.sancristobal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTIHlj7HQXSmwRx_-z2715o6eBxHaNmtU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
