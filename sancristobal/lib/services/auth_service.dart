@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:flutter/foundation.dart';
 import '../models/user_model.dart';
 import 'dart:async';
 
@@ -11,6 +12,7 @@ class AuthService {
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
+  final FirebaseFunctions _functions = FirebaseFunctions.instance;
 
   // Dominio predeterminado de la empresa
   final String _domain = "@sc.com";
@@ -24,7 +26,7 @@ class AuthService {
           return UserModel.fromMap(doc.data()!, firebaseUser.uid);
         }
       } catch (e) {
-        print("Error en userStream: $e");
+        debugPrint("Error en userStream: $e");
       }
       return null;
     });
@@ -71,10 +73,6 @@ class AuthService {
   });
 
   Future<String?> registerNewEmployee(String username, String password, String role) async {
-    FirebaseApp secondaryApp = await Firebase.initializeApp(
-      name: 'SecondaryApp',
-      options: Firebase.app().options,
-    );
     try {
       // Al registrar, también aseguramos que sea con el dominio
       String email = username.trim();
@@ -82,19 +80,21 @@ class AuthService {
         email = "$email$_domain";
       }
 
-      UserCredential result = await FirebaseAuth.instanceFor(app: secondaryApp)
-          .createUserWithEmailAndPassword(email: email, password: password);
+      // Llamada al microservicio en la nube
+      final result = await _functions.httpsCallable('registerEmployee').call({
+        'email': email,
+        'password': password,
+        'role': role,
+      });
 
-      if (result.user != null) {
-        await _db.collection('users').doc(result.user!.uid).set({
-          'email': email,
-          'role': role,
-        });
+      if (result.data['success'] == true) {
+        return null; // Éxito
+      } else {
+        return result.data['message'] ?? 'Error desconocido en el servidor';
       }
-      await secondaryApp.delete();
-      return null;
+    } on FirebaseFunctionsException catch (e) {
+      return e.message;
     } catch (e) {
-      await secondaryApp.delete();
       return e.toString();
     }
   }

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sancristobal/main.dart';
 
 void main() {
   testWidgets('App initialization test', (WidgetTester tester) async {

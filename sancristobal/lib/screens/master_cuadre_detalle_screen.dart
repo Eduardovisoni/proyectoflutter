@@ -52,9 +52,9 @@ class MasterCuadreDetalleScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: enviado ? Colors.green.withOpacity(0.1) : Colors.orange.withOpacity(0.1),
+        color: enviado ? Colors.green.withValues(alpha: 0.1) : Colors.orange.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: enviado ? Colors.green.withOpacity(0.3) : Colors.orange.withOpacity(0.3)),
+        border: Border.all(color: enviado ? Colors.green.withValues(alpha: 0.3) : Colors.orange.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -95,10 +95,12 @@ class MasterCuadreDetalleScreen extends StatelessWidget {
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
         final items = snapshot.data!.docs;
 
-        if (items.isEmpty) return const Padding(
-          padding: EdgeInsets.symmetric(vertical: 20),
-          child: Center(child: Text('No hubo carga asignada hoy.', style: TextStyle(color: Colors.grey))),
-        );
+        if (items.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 20),
+            child: Center(child: Text('No hubo carga asignada hoy.', style: TextStyle(color: Colors.grey))),
+          );
+        }
 
         return Container(
           decoration: BoxDecoration(
@@ -176,7 +178,7 @@ class MasterCuadreDetalleScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.3),
+            color: theme.colorScheme.primary.withValues(alpha: 0.3),
             blurRadius: 15,
             offset: const Offset(0, 5)
           )

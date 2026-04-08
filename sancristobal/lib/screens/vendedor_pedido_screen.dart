@@ -7,8 +7,10 @@ import '../models/user_model.dart';
 import '../widgets/empty_state.dart';
 
 class VendedorPedidoScreen extends StatefulWidget {
+  const VendedorPedidoScreen({super.key});
+
   @override
-  _VendedorPedidoScreenState createState() => _VendedorPedidoScreenState();
+  State<VendedorPedidoScreen> createState() => _VendedorPedidoScreenState();
 }
 
 class _VendedorPedidoScreenState extends State<VendedorPedidoScreen> {
@@ -108,7 +110,7 @@ class _VendedorPedidoScreenState extends State<VendedorPedidoScreen> {
                       bool isSelected = _selectedProduct?.id == product.id;
                       return Card(
                         margin: const EdgeInsets.only(bottom: 10),
-                        color: isSelected ? theme.colorScheme.primary.withOpacity(0.1) : theme.cardTheme.color,
+                        color: isSelected ? theme.colorScheme.primary.withValues(alpha: 0.1) : theme.cardTheme.color,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                           side: BorderSide(
@@ -172,6 +174,7 @@ class _VendedorPedidoScreenState extends State<VendedorPedidoScreen> {
                             userId: user.uid,
                             nota: _notaController.text,
                           );
+                          if (!context.mounted) return;
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text('Pedido enviado correctamente')),

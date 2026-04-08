@@ -4,8 +4,10 @@ import '../models/user_model.dart';
 import '../widgets/empty_state.dart';
 
 class UserManagementScreen extends StatefulWidget {
+  const UserManagementScreen({super.key});
+
   @override
-  _UserManagementScreenState createState() => _UserManagementScreenState();
+  State<UserManagementScreen> createState() => _UserManagementScreenState();
 }
 
 class _UserManagementScreenState extends State<UserManagementScreen> with TickerProviderStateMixin {
@@ -40,9 +42,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
 
   void _triggerPulse(String role) {
     AnimationController controller;
-    if (role == 'panadero') controller = _panaderoController;
-    else if (role == 'vendedor') controller = _rutaController;
-    else controller = _tiendaController;
+    if (role == 'panadero') { controller = _panaderoController; }
+    else if (role == 'vendedor') { controller = _rutaController; }
+    else { controller = _tiendaController; }
 
     controller.forward().then((_) => controller.reverse());
   }
@@ -72,7 +74,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
-                    value: _selectedRole,
+                    initialValue: _selectedRole,
                     items: const [
                       DropdownMenuItem(value: 'panadero', child: Text('Panadero')),
                       DropdownMenuItem(value: 'vendedor', child: Text('Vendedor de Ruta')),
@@ -102,6 +104,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
                 savedRole,
               );
 
+              if (!context.mounted) return;
               if (error == null) {
                 Navigator.pop(context);
                 _usernameController.clear();
@@ -177,7 +180,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
                       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                          backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                           child: Text(
                             displayName[0].toUpperCase(), 
                             style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)
@@ -222,7 +225,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
                 color: isSelected ? color : Colors.transparent,
                 borderRadius: BorderRadius.circular(15),
                 border: Border.all(color: isSelected ? color : Colors.grey.shade800, width: 2),
-                boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.3), blurRadius: 10)] : [],
+                boxShadow: isSelected ? [BoxShadow(color: color.withValues(alpha: 0.3), blurRadius: 10)] : [],
               ),
               child: Icon(icon, color: isSelected ? Colors.white : Colors.grey, size: 35),
             ),
@@ -265,6 +268,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> with Ticker
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
               await _auth.deleteUser(user.uid);
+              if (!context.mounted) return;
               Navigator.pop(context);
             },
             child: const Text('Sí, eliminar', style: TextStyle(color: Colors.white)),

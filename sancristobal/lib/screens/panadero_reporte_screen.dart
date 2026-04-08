@@ -7,8 +7,10 @@ import '../models/user_model.dart';
 import '../widgets/empty_state.dart';
 
 class PanaderoReporteScreen extends StatefulWidget {
+  const PanaderoReporteScreen({super.key});
+
   @override
-  _PanaderoReporteScreenState createState() => _PanaderoReporteScreenState();
+  State<PanaderoReporteScreen> createState() => _PanaderoReporteScreenState();
 }
 
 class _PanaderoReporteScreenState extends State<PanaderoReporteScreen> {
@@ -67,7 +69,7 @@ class _PanaderoReporteScreenState extends State<PanaderoReporteScreen> {
                       bool isSelected = _selectedProduct?.id == product.id;
                       return Card(
                         margin: const EdgeInsets.only(bottom: 10),
-                        color: isSelected ? theme.colorScheme.primary.withOpacity(0.1) : theme.cardTheme.color,
+                        color: isSelected ? theme.colorScheme.primary.withValues(alpha: 0.1) : theme.cardTheme.color,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                           side: BorderSide(
@@ -131,6 +133,7 @@ class _PanaderoReporteScreenState extends State<PanaderoReporteScreen> {
                             unit: _selectedProduct!.unit,
                             panaderoEmail: user?.email ?? 'Empleado',
                           );
+                          if (!context.mounted) return;
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text('Producción enviada correctamente.')),

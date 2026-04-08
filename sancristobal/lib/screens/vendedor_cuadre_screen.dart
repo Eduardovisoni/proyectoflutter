@@ -6,8 +6,10 @@ import '../models/user_model.dart';
 import 'vendedor_cuadre_detalle_screen.dart';
 
 class VendedorCuadreScreen extends StatefulWidget {
+  const VendedorCuadreScreen({super.key});
+
   @override
-  _VendedorCuadreScreenState createState() => _VendedorCuadreScreenState();
+  State<VendedorCuadreScreen> createState() => _VendedorCuadreScreenState();
 }
 
 class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
@@ -107,7 +109,7 @@ class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
                   totalVentas += (vendidos * precio);
                 }
 
-                double totalGastos = _gastos.fold(0, (sum, item) => sum + item['monto']);
+                double totalGastos = _gastos.fold(0, (acc, item) => acc + item['monto']);
                 double efectivoFinal = totalVentas - totalGastos;
                 bool saldoNegativo = efectivoFinal < 0;
 
@@ -124,28 +126,28 @@ class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
                             final data = doc.data() as Map<String, dynamic>;
                             final bool isSettled = data['status'] == 'cuadrado';
                             double unitPrice = (data['price'] ?? 0.0).toDouble();
-                            
+
                             return Card(
                               margin: const EdgeInsets.only(bottom: 10),
                               child: ListTile(
                                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => VendedorCuadreDetalleScreen(docId: doc.id, data: data))),
                                 leading: CircleAvatar(
-                                  backgroundColor: isSettled ? Colors.green.withOpacity(0.1) : theme.colorScheme.primary.withOpacity(0.1),
+                                  backgroundColor: isSettled ? Colors.green.withValues(alpha: 0.1) : theme.colorScheme.primary.withValues(alpha: 0.1),
                                   child: Icon(
-                                    isSettled ? Icons.check_circle_outline : Icons.pending_outlined, 
+                                    isSettled ? Icons.check_circle_outline : Icons.pending_outlined,
                                     color: isSettled ? Colors.green : theme.colorScheme.primary,
                                     size: 20,
                                   ),
                                 ),
-                                title: Text("${data['productName']} (\$${unitPrice.toStringAsFixed(2)})", 
+                                title: Text("${data['productName']} (\$${unitPrice.toStringAsFixed(2)})",
                                   style: const TextStyle(fontWeight: FontWeight.bold)),
                                 subtitle: Text('Vendió: ${data['soldQuantity'] ?? 0} | Devuelto: ${data['returnedQuantity'] ?? 0}',
                                   style: const TextStyle(fontSize: 12, color: Colors.grey)),
-                                trailing: Text('\$${((data['soldQuantity'] ?? 0) * unitPrice).toStringAsFixed(2)}', 
+                                trailing: Text('\$${((data['soldQuantity'] ?? 0) * unitPrice).toStringAsFixed(2)}',
                                   style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
                               ),
                             );
-                          }).toList(),
+                          }),
 
                           const Divider(height: 40),
 
@@ -166,11 +168,11 @@ class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
                             child: ListTile(
                               leading: const Icon(Icons.money_off_outlined, color: Colors.redAccent),
                               title: Text(g['nombre']),
-                              trailing: Text('-\$${g['monto'].toStringAsFixed(2)}', 
+                              trailing: Text('-\$${g['monto'].toStringAsFixed(2)}',
                                 style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
                               onLongPress: () => setState(() => _gastos.remove(g)),
                             ),
-                          )).toList(),
+                          )),
                           if (_gastos.isEmpty)
                             const Center(
                               child: Padding(
@@ -191,7 +193,7 @@ class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
+                            color: Colors.black.withValues(alpha: 0.3),
                             blurRadius: 15,
                             offset: const Offset(0, -5)
                           )
@@ -232,6 +234,7 @@ class _VendedorCuadreScreenState extends State<VendedorCuadreScreen> {
                                     totalGastos: totalGastos,
                                     efectivoEntregar: efectivoFinal,
                                   );
+                                  if (!context.mounted) return;
                                   Navigator.pop(context);
                                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Cuadre final enviado con éxito.')));
                                 },

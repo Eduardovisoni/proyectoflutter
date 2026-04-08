@@ -27,7 +27,7 @@ class VendedorCargaScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withOpacity(0.1),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
                   border: Border(bottom: BorderSide(color: theme.dividerColor)),
                 ),
                 child: Text(
@@ -91,8 +91,8 @@ class VendedorCargaScreen extends StatelessWidget {
                             },
                             leading: CircleAvatar(
                               backgroundColor: isPacked 
-                                  ? Colors.green.withOpacity(0.2) 
-                                  : theme.colorScheme.primary.withOpacity(0.1),
+                                  ? Colors.green.withValues(alpha: 0.2) 
+                                  : theme.colorScheme.primary.withValues(alpha: 0.1),
                               child: Text(
                                 data['quantity'].toString(),
                                 style: TextStyle(

@@ -5,6 +5,8 @@ import 'vendedor_pedido_screen.dart';
 import 'vendedor_cuadre_screen.dart';
 
 class VendedoresScreen extends StatelessWidget {
+  VendedoresScreen({super.key});
+
   final AuthService _auth = AuthService();
 
   void _confirmSignOut(BuildContext context) {

@@ -55,7 +55,7 @@ class DailyStockScreen extends StatelessWidget {
                       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                          backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                           child: Icon(
                             product.unit == 'latas' ? Icons.grid_on_outlined : Icons.bakery_dining_outlined, 
                             color: theme.colorScheme.primary

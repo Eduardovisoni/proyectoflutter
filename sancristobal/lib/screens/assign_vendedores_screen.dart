@@ -11,7 +11,7 @@ class AssignVendedoresScreen extends StatefulWidget {
   const AssignVendedoresScreen({super.key, required this.product});
 
   @override
-  _AssignVendedoresScreenState createState() => _AssignVendedoresScreenState();
+  State<AssignVendedoresScreen> createState() => _AssignVendedoresScreenState();
 }
 
 class _AssignVendedoresScreenState extends State<AssignVendedoresScreen> {
@@ -22,7 +22,7 @@ class _AssignVendedoresScreenState extends State<AssignVendedoresScreen> {
   int _reserveStock = 0; 
 
   int get _totalSum {
-    int sumAssignments = _assignments.values.fold(0, (sum, val) => sum + val);
+    int sumAssignments = _assignments.values.fold(0, (acc, val) => acc + val);
     return sumAssignments + _reserveStock;
   }
 
@@ -51,7 +51,7 @@ class _AssignVendedoresScreenState extends State<AssignVendedoresScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
                 decoration: BoxDecoration(
-                  color: hasError ? Colors.red.withOpacity(0.1) : theme.colorScheme.primary.withOpacity(0.1),
+                  color: hasError ? Colors.red.withValues(alpha: 0.1) : theme.colorScheme.primary.withValues(alpha: 0.1),
                   border: Border(bottom: BorderSide(color: theme.dividerColor)),
                 ),
                 child: Column(
@@ -109,7 +109,7 @@ class _AssignVendedoresScreenState extends State<AssignVendedoresScreen> {
                         return ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: CircleAvatar(
-                            backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                            backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                             child: Icon(
                               empleado.role == 'vendedor' ? Icons.local_shipping_outlined : Icons.store_outlined,
                               color: theme.colorScheme.primary,
@@ -142,6 +142,7 @@ class _AssignVendedoresScreenState extends State<AssignVendedoresScreen> {
                         totalSumToAssign: _totalSum,
                         unit: widget.product.unit,
                       );
+                      if (!context.mounted) return;
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('Reparto enviado correctamente')),

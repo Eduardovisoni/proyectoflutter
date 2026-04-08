@@ -71,8 +71,8 @@ class MasterCuadresDiariosScreen extends StatelessWidget {
                       },
                       leading: CircleAvatar(
                         backgroundColor: completado 
-                            ? Colors.green.withOpacity(0.1) 
-                            : theme.colorScheme.primary.withOpacity(0.1),
+                            ? Colors.green.withValues(alpha: 0.1) 
+                            : theme.colorScheme.primary.withValues(alpha: 0.1),
                         child: Icon(
                           completado ? Icons.check_circle_outline : Icons.pending_outlined,
                           color: completado ? Colors.green : theme.colorScheme.primary,

@@ -66,8 +66,8 @@ class MasterPedidosScreen extends StatelessWidget {
                       } : null,
                       leading: CircleAvatar(
                         backgroundColor: tienePedido 
-                            ? Colors.green.withOpacity(0.1) 
-                            : theme.colorScheme.primary.withOpacity(0.1),
+                            ? Colors.green.withValues(alpha: 0.1) 
+                            : theme.colorScheme.primary.withValues(alpha: 0.1),
                         child: Icon(
                           v.role == 'vendedor' ? Icons.local_shipping_outlined : Icons.storefront_outlined,
                           color: tienePedido ? Colors.green : theme.colorScheme.primary,
@@ -138,7 +138,7 @@ class MasterPedidoDetalleScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                      backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                       child: Icon(Icons.shopping_basket_outlined, color: theme.colorScheme.primary),
                     ),
                     title: Text(
@@ -154,9 +154,9 @@ class MasterPedidoDetalleScreen extends StatelessWidget {
                             margin: const EdgeInsets.only(top: 8),
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.primary.withOpacity(0.1),
+                              color: theme.colorScheme.primary.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: theme.colorScheme.primary.withOpacity(0.3)),
+                              border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.3)),
                             ),
                             child: Row(
                               children: [

@@ -8,7 +8,7 @@ class VendedorDetalleScreen extends StatefulWidget {
   const VendedorDetalleScreen({super.key, required this.docId, required this.data});
 
   @override
-  _VendedorDetalleScreenState createState() => _VendedorDetalleScreenState();
+  State<VendedorDetalleScreen> createState() => _VendedorDetalleScreenState();
 }
 
 class _VendedorDetalleScreenState extends State<VendedorDetalleScreen> {
@@ -99,10 +99,11 @@ class _VendedorDetalleScreenState extends State<VendedorDetalleScreen> {
                 child: ElevatedButton(
                   onPressed: () async {
                     await _stockService.confirmarEmpaque(
-                      widget.docId, 
-                      _isPacked, 
+                      widget.docId,
+                      _isPacked,
                       _notaController.text.trim()
                     );
+                    if (!context.mounted) return;
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Confirmación guardada')),

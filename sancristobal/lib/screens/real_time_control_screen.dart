@@ -43,7 +43,7 @@ class RealTimeControlScreen extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                    backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                     child: Icon(
                       v.role == 'vendedor' ? Icons.local_shipping_outlined : Icons.storefront_outlined,
                       color: theme.colorScheme.primary,
@@ -120,8 +120,8 @@ class VendedorStatusDetail extends StatelessWidget {
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor: isPacked 
-                        ? Colors.green.withOpacity(0.1) 
-                        : theme.colorScheme.primary.withOpacity(0.1),
+                        ? Colors.green.withValues(alpha: 0.1) 
+                        : theme.colorScheme.primary.withValues(alpha: 0.1),
                     child: Icon(
                       isPacked ? Icons.check_circle_outline : Icons.pending_outlined,
                       color: isPacked ? Colors.green : theme.colorScheme.primary,
@@ -143,9 +143,9 @@ class VendedorStatusDetail extends StatelessWidget {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.red.withOpacity(0.1),
+                            color: Colors.red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: Colors.red.withOpacity(0.3)),
+                            border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             children: [

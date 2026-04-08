@@ -8,7 +8,7 @@ class VendedorCuadreDetalleScreen extends StatefulWidget {
   const VendedorCuadreDetalleScreen({super.key, required this.docId, required this.data});
 
   @override
-  _VendedorCuadreDetalleScreenState createState() => _VendedorCuadreDetalleScreenState();
+  State<VendedorCuadreDetalleScreen> createState() => _VendedorCuadreDetalleScreenState();
 }
 
 class _VendedorCuadreDetalleScreenState extends State<VendedorCuadreDetalleScreen> {
@@ -62,7 +62,10 @@ class _VendedorCuadreDetalleScreenState extends State<VendedorCuadreDetalleScree
         sold: vendida,
         returned: devuelta,
       );
+      if (!mounted) return;
+      // ignore: use_build_context_synchronously
       Navigator.pop(context);
+      // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Cuadre de producto guardado con éxito.')),
       );
@@ -95,9 +98,9 @@ class _VendedorCuadreDetalleScreenState extends State<VendedorCuadreDetalleScree
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withOpacity(0.1),
+                color: theme.colorScheme.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: theme.colorScheme.primary.withOpacity(0.3)),
+                border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,8 +147,8 @@ class _VendedorCuadreDetalleScreenState extends State<VendedorCuadreDetalleScree
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
                     color: _errorMessage.contains('ERROR') 
-                        ? Colors.red.withOpacity(0.1) 
-                        : Colors.orange.withOpacity(0.1),
+                        ? Colors.red.withValues(alpha: 0.1) 
+                        : Colors.orange.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: _errorMessage.contains('ERROR') ? Colors.red : Colors.orange,

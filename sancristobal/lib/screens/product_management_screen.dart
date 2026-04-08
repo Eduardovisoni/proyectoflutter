@@ -4,8 +4,10 @@ import '../models/product_model.dart';
 import '../widgets/empty_state.dart';
 
 class ProductManagementScreen extends StatefulWidget {
+  const ProductManagementScreen({super.key});
+
   @override
-  _ProductManagementScreenState createState() => _ProductManagementScreenState();
+  State<ProductManagementScreen> createState() => _ProductManagementScreenState();
 }
 
 class _ProductManagementScreenState extends State<ProductManagementScreen> {
@@ -60,7 +62,7 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
-                    value: _selectedCategory,
+                    initialValue: _selectedCategory,
                     items: const [
                       DropdownMenuItem(value: 'ruta', child: Text('Solo para RUTA')),
                       DropdownMenuItem(value: 'tienda', child: Text('Solo para TIENDA')),
@@ -71,7 +73,7 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
-                    value: _selectedUnit,
+                    initialValue: _selectedUnit,
                     items: const [
                       DropdownMenuItem(value: 'unidades', child: Text('Se cuenta por Unidades')),
                       DropdownMenuItem(value: 'latas', child: Text('Se cuenta por Latas')),
@@ -113,22 +115,23 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
                     if (price != null) {
                       if (product == null) {
                         await _productService.addProduct(
-                          _nameController.text.trim(), 
-                          price, 
-                          _selectedUnit, 
+                          _nameController.text.trim(),
+                          price,
+                          _selectedUnit,
                           pieces,
                           _selectedCategory
                         );
                       } else {
                         await _productService.updateProduct(
-                          product.id, 
-                          _nameController.text.trim(), 
-                          price, 
-                          _selectedUnit, 
+                          product.id,
+                          _nameController.text.trim(),
+                          price,
+                          _selectedUnit,
                           pieces,
                           _selectedCategory
                         );
                       }
+                      if (!context.mounted) return;
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(product == null ? 'Producto añadido' : 'Producto actualizado')),
@@ -176,7 +179,7 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
+                    backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
                     child: Icon(
                       product.unit == 'latas' ? Icons.grid_on_outlined : Icons.bakery_dining_outlined, 
                       color: theme.colorScheme.primary,
@@ -228,6 +231,7 @@ class _ProductManagementScreenState extends State<ProductManagementScreen> {
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
               await _productService.deleteProduct(product.id);
+              if (!context.mounted) return;
               Navigator.pop(context);
             },
             child: const Text('Sí, eliminar', style: TextStyle(color: Colors.white)),

@@ -9,6 +9,8 @@ import 'master_pedidos_screen.dart';
 import 'master_cuadres_diarios_screen.dart';
 
 class MasterScreen extends StatelessWidget {
+  MasterScreen({super.key});
+
   final AuthService _auth = AuthService();
 
   void _confirmSignOut(BuildContext context) {

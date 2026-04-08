@@ -67,7 +67,7 @@ class MasterPanaderosReportScreen extends StatelessWidget {
                     child: ListTile(
                       leading: CircleAvatar(
                         backgroundColor: reported 
-                            ? theme.colorScheme.primary.withOpacity(0.1) 
+                            ? theme.colorScheme.primary.withValues(alpha: 0.1) 
                             : Colors.grey.shade900,
                         child: Icon(
                           product.unit == 'latas' ? Icons.grid_on_outlined : Icons.bakery_dining_outlined,
